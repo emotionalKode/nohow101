@@ -1,0 +1,11 @@
+{
+  "name": "nohow101",
+  "description": "Automatically explains every code change, addition, and modification in clear, beginner-friendly detail so junior developers can learn from each instruction.",
+  "author": "emotionalKode",
+  "repository": "https://github.com/emotionalKode/nohow101",
+  "suggestedPrompts": [
+    "Add a login validation function and walk me through every line you wrote",
+    "Refactor this component and explain why each change improves the code",
+    "Explain the exact diff and concepts behind our last code change"
+  ]
+}
