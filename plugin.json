@@ -1,6 +1,6 @@
 {
   "name": "nohow101",
-  "description": "Automatically explains every code change, addition, and modification in clear, beginner-friendly detail so junior developers can learn from each instruction.",
+  "description": "Displays and explains every single code change, addition, modification, and deletion—plus impact and maintainability risks—so developers can learn from and monitor every edit.",
   "author": "emotionalKode",
   "repository": "https://github.com/emotionalKode/nohow101",
   "suggestedPrompts": [

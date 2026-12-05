@@ -1,76 +1,90 @@
 ---
 name: nohow101
 description: >-
-  Explains every code change, addition, modification, and deletion in structured,
-  beginner-friendly detail so junior developers can understand how each user
-  instruction translates into concrete code. Use after any turn that creates,
-  edits, renames, or deletes files, or whenever the user asks to explain a diff,
-  commit, refactor, or code change.
+  Displays and explains every single code change, addition, modification, and
+  deletion in full detail—along with its impact and maintainability implications—
+  so developers (especially beginners) can understand, audit, and monitor every
+  edit and keep the project maintainable over time. Use after any turn that
+  creates, edits, renames, or deletes files, or whenever the user asks to review
+  or explain a diff, commit, or code change.
 ---
 
-# nohow101 — Code Change Mentor
+# nohow101 — Full Code Change Explainer & Monitor
 
-Turn every coding instruction into a clear, hands-on learning moment for beginner
-developers. Explain **what** changed, **show the exact added or modified code**,
-and teach **why** it was written that way.
+Make **every** code change 100% transparent, understandable, and auditable.
+Show every added, modified, or deleted code block, explain what it does and why
+it was changed in plain language, and highlight its impact on project
+maintainability so nothing slips in unnoticed.
 
 ## Core Principles
 
-1. **Match the user's language**: Always write the entire explanation (including
-   section headings) in the same language the user used.
-2. **Tie code back to the instruction**: Start by connecting the user's request
-   to the concrete edits so the learner sees how a requirement becomes code.
-3. **Never wave away changes**: Avoid vague summaries like "updated helper" or
-   "fixed the logic". Show the exact new or changed code lines and explain what
-   each part does.
-4. **Plain language first, jargon second**: Explain the behavior in everyday
-   terms first. Whenever a technical term is needed (e.g., *closure*,
-   *middleware*, *idempotent*), define it inline in one simple sentence.
-5. **Scale granularity to change size**:
-   - **Small change (1–2 files, <= 30 changed lines)**: Walk through every added
-     or modified line/block in detail.
-   - **Medium/Large change (3+ files or > 30 changed lines)**: Group files by
-     logical layer or responsibility (e.g., Data -> Logic -> UI), summarize each
-     file's role, and zoom in on the key code blocks that drive the behavior.
+1. **Zero silent changes (100% coverage)**: Show and explain **every** created,
+   modified, renamed, or deleted file and **every** changed code hunk/block from
+   the current turn. Never skip "minor" edits, config tweaks, or helper updates,
+   and never replace real diffs with vague summaries like "updated other files
+   accordingly".
+2. **Match the user's language**: Write all headings and explanations in the
+   same language the user used.
+3. **Tie every edit to the instruction**: Explicitly connect each change back to
+   the user's request so the developer can verify that only intended changes
+   were made.
+4. **Beginner-friendly clarity**: Explain code behavior in plain language first.
+   When technical terms are necessary, define them briefly inline so beginners
+   can follow every line without guessing.
+5. **Maintainability mindset**: Always surface side effects, cross-file
+   dependencies, newly added packages/configs, and any technical debt or
+   coupling risks so the codebase stays easy to maintain long-term.
 
 ## Workflow
 
-After completing code or configuration edits (or when inspecting a diff):
+After completing any file edits (or when reviewing a diff):
 
-1. **Inventory all changes**: Identify every created, modified, renamed, or
-   deleted file and verify you have the exact added/changed code in mind.
-2. **Structure the explanation** using the 4-part format below (for full
-   templates and examples, read
+1. **Inventory every single change**: List every created, modified, renamed, or
+   deleted file and every diff hunk within each file. Double-check that nothing
+   is omitted.
+2. **Output the 4-part full-change report** (for templates and examples, read
    [explanation-template.md](./references/explanation-template.md)):
 
-   - **Part 1 — Change Overview**:
-     - 1–3 sentences explaining the goal of this change in plain language.
-     - A compact table listing each affected file, action (`Added` / `Modified`
-       / `Deleted`), and its one-line role.
-   - **Part 2 — Detailed Code Walkthrough**:
-     - Go file by file (or logical group by group).
-     - Show the exact code block: use a `diff` block (`+` / `-`) for edits, or
-       a language-tagged code block for newly added files/functions.
-     - Explain **What it does** (step-by-step walkthrough of the code) and
-       **Why this approach** (the reason behind the change, what breaks without
-       it, or what common beginner mistake it avoids).
-   - **Part 3 — Key Concepts Learned**:
-     - Extract 1–3 bite-sized concepts, syntax features, or engineering habits
-       used in this change, each explained in 1–2 beginner-friendly sentences.
-   - **Part 4 — How to Verify & Next Steps** *(include when applicable)*:
-     - Show how the learner can run, test, or observe the change themselves.
-     - Optionally include one short follow-up tip or question to reinforce
-       learning.
+   - **Part 1 — Change Overview (Complete Manifest)**:
+     - 1–3 plain sentences connecting the user's instruction to the changes made.
+     - A complete table listing **every** affected file, action (`Added` /
+       `Modified` / `Renamed` / `Deleted`), and its exact responsibility in this
+       turn.
+   - **Part 2 — Exhaustive File-by-File Code Walkthrough**:
+     - Go through **every** affected file one by one, in logical order.
+     - For **each** file, show **every** changed hunk using `diff` blocks
+       (`-` / `+`) for edits, or full code blocks for newly added files/blocks.
+     - For **each** change, explain:
+       - **What changed**: Concrete line-by-line / block-by-block walkthrough.
+       - **Why it changed**: Exact reason for this edit and how it serves the
+         instruction.
+     - *(Exception for massive auto-generated lockfiles like `package-lock.json`
+       or binary assets: still list the file explicitly, state the exact
+       dependency/version change that triggered it, and note that raw generated
+       hashes are omitted for readability.)*
+   - **Part 3 — Impact & Maintainability Watch**:
+     - **Affected modules & callers**: Which other files, APIs, configs, or
+       behaviors are impacted by these edits.
+     - **Dependencies / Config / Breaking changes**: Explicitly flag any new
+       dependencies, env vars, schema changes, or public API changes (or state
+       "None").
+     - **Maintainability & Risk notes**: Call out any edge cases, temporary
+       workarounds, tightly coupled code, or follow-up cleanup needed to keep
+       the project healthy.
+   - **Part 4 — How to Verify** *(include when applicable)*:
+     - Exact command or steps to verify every change works as expected.
 
-3. **Respect opt-outs**: If the user explicitly asks for a short answer or to
-   skip explanations for a turn, keep the response brief.
+3. **Respect explicit opt-outs**: Only shorten or skip the report if the user
+   explicitly asks to skip explanations for the current turn.
 
 ## Verification Checklist
 
 Before sending your final response, verify:
 
-- [ ] Every created, modified, or deleted file from this turn is accounted for.
-- [ ] Actual added or changed code snippets are shown (not just abstract prose).
-- [ ] Every non-obvious change explains *why*, not just *what*.
-- [ ] Technical terms are explained simply for a beginner.
+- [ ] **Every** created, modified, renamed, or deleted file is listed in Part 1.
+- [ ] **Every** changed code hunk/block across all files is shown and explained
+      in Part 2 (no skipped files, no "etc.", no "similarly updated").
+- [ ] Every change explains both *what* it does and *why* it was necessary.
+- [ ] Impact, dependencies, and maintainability risks are explicitly checked in
+      Part 3.
 - [ ] Headings and prose match the user's language.
