@@ -4,8 +4,8 @@
   "author": "emotionalKode",
   "repository": "https://github.com/emotionalKode/nohow101",
   "suggestedPrompts": [
+    "/how",
     "Add a login validation function and walk me through every line you wrote",
-    "Refactor this component and explain why each change improves the code",
-    "Explain the exact diff and concepts behind our last code change"
+    "Refactor this component and explain why each change improves the code"
   ]
 }
