@@ -13,13 +13,14 @@
 
 ```text
 .
+├── install.sh                                      # 一键远程/本地同步安装脚本（支持多 Agent 自动配置）
 ├── plugin.json                                     # Antigravity 插件清单（支持打包、发布与一键开关）
 ├── README.md                                       # 使用与发布说明
 ├── rules/
 │   └── AGENTS.md                                   # 常驻规则：每次修改代码后自动触发教学讲解
 └── skills/
     ├── how/
-    │   └── SKILL.md                                # /how 快捷斜杠指令：直接解释上一轮对话的全部改动
+    │   └── SKILL.md                                # /how（Codex 中为 $how）快捷指令：解释上一轮改动
     └── nohow101/
         ├── SKILL.md                                # Skill 核心指令（遵循渐进式披露原则）
         └── references/
@@ -38,20 +39,39 @@
 
 ## 安装与使用
 
-### 方式一：作为 Antigravity Plugin 安装（推荐，含 Skill + 自动触发规则）
+### 方式一：远程一键安装与同步（推荐，自动适配多 Agent）
+
+在任意电脑终端执行以下命令，即可从 GitHub 拉取并自动检测本机已安装的 Agent（Antigravity、Codex、Claude Code、Gemini CLI、Cursor），一次性安装 Skill 与自动触发规则：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/emotionalKode/nohow101/main/install.sh | bash
+```
+
+也可以按需指定目标 Agent（例如只装 Codex 或全部安装）：
+
+```bash
+# 仅安装/更新 Codex（安装 $nohow101、$how 并配置 ~/.codex/AGENTS.md 自动讲解规则）
+curl -fsSL https://raw.githubusercontent.com/emotionalKode/nohow101/main/install.sh | bash -s -- --codex
+
+# 仅安装/更新 Antigravity
+curl -fsSL https://raw.githubusercontent.com/emotionalKode/nohow101/main/install.sh | bash -s -- --antigravity
+
+# 安装到所有支持的 Agent
+curl -fsSL https://raw.githubusercontent.com/emotionalKode/nohow101/main/install.sh | bash -s -- --all
+```
+
+> **重复执行上述命令即可同步最新 GitHub 更新**；脚本会通过 `<!-- nohow101:start -->` 标记安全更新规则区块，不会覆盖你原有的全局 `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` 配置。
+> **各 Agent 手动调用方式**：在 Antigravity / Claude Code 中使用 `/how`（或 `/nohow101`）；在 **OpenAI Codex** 中使用 **`$how`**（或 **`$nohow101`**），改完代码后的自动详解则由全局 `AGENTS.md` 自动触发。
+
+### 方式二：作为 Antigravity Plugin 手动安装
 
 - **全局安装**（所有项目生效）：将本仓库复制或链接到 `~/.gemini/config/plugins/nohow101/`。
 - **项目级安装**（仅当前项目生效）：将本仓库放到项目的 `.agents/plugins/nohow101/` 目录中。
 - 安装后可在 Antigravity 的 **Customizations / Plugins** 面板中随时一键开启或关闭。
 
-### 方式二：仅作为独立 Skill 使用（按需触发）
+### 方式三：仅作为独立 Skill 使用（按需触发）
 
-如果只想在需要时手动调用，而不想每次都自动触发，可以只复制 `skills/nohow101/` 目录到：
-
-- 项目级：`<你的项目>/.agents/skills/nohow101/`
-- 全局级：`~/.gemini/config/skills/nohow101/`
-
-使用时在对话中说：「请用 `nohow101` 详细解释这次代码改动」即可。
+如果只想在需要时手动调用，而不想每次都自动触发，可以只复制 `skills/nohow101/` 与 `skills/how/` 目录到对应 Agent 的 `skills/` 目录（如 `~/.codex/skills/`、`~/.claude/skills/`、`.agents/skills/`）。
 
 ---
 
